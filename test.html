@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="text.css">
+</head>
+<body>
+<h1>Student Management System</h1>
+
+<a href="/add/">Add Student</a>
+
+<table>
+<tr>
+    <th>Name</th><th>Age</th><th>Course</th><th>Actions</th>
+</tr>
+{% for s in students %}
+<tr>
+    <td>{{s.name}}</td>
+    <td>{{s.age}}</td>
+    <td>{{s.course}}</td>
+    <td>
+        <a href="/update/{{s.id}}/">Edit</a>
+        <a href="/delete/{{s.id}}/">Delete</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
